@@ -1,6 +1,6 @@
 # Pixel Conquest PWA
 
-Release Version: v1.0.1
+Release Version: v1.0.2
 
 ## Run locally
 
@@ -42,3 +42,13 @@ Then open `http://localhost:8080`.
 - Timer displays now use numeric checks, so OFF timers remain hidden and do not start countdown intervals.
 - The initial turn/game timers now begin after the opening rules dialog is dismissed, rather than while the player is reading the rules.
 - Updated the service-worker cache identifier to ensure browsers request the corrected application files.
+
+
+## Changes in v1.0.2
+
+- Preserved the human player's undo snapshot when the AI responds, so an AI move no longer replaces the move the player can undo.
+- Kept the fourth repeated placement rule absolute, including when few empty cells remain; the level ends immediately without bonus points.
+- Made the third-repeat warning persist until that player chooses a different cell.
+- Implemented the `TIL OPPONENT TURN` highlight option using the actual last-move player.
+- Improved Gray mode so the page background, warnings, controls and rules emphasis remain grayscale; Chroma rules emphasis is now underlined red.
+- Validated JavaScript syntax and targeted regression conditions for these fixes.
