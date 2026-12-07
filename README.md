@@ -1,6 +1,6 @@
 # Pixel Conquest PWA
 
-Release Version: v1.0.0
+Release Version: v1.0.1
 
 ## Run locally
 
@@ -34,3 +34,11 @@ Then open `http://localhost:8080`.
 - The sound-effects/music toggles are stored; short result/move tones are synthesized, while background music is not yet implemented.
 - The original Aippy undo sound URL is referenced as supplied, but may be unavailable outside Aippy's hosting environment.
 - This is a first implementation and requires gameplay regression testing before treating all edge cases as production-ready.
+
+
+## Changes in v1.0.1
+
+- Fixed OFF timers being treated as enabled because the stored string value `"0"` is truthy in JavaScript.
+- Timer displays now use numeric checks, so OFF timers remain hidden and do not start countdown intervals.
+- The initial turn/game timers now begin after the opening rules dialog is dismissed, rather than while the player is reading the rules.
+- Updated the service-worker cache identifier to ensure browsers request the corrected application files.
