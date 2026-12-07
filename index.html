@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Pixel Conquest — a turn-based territory strategy game.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Pixel Conquest</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Pixel Conquest home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>PIXEL <b>CONQUEST</b></span></a>
+      <button id="rulesTop" class="quiet-button" type="button">RULES</button>
+    </header>
+
+    <section id="setupView" class="view">
+      <div class="hero">
+        <p class="eyebrow">STRATEGY · TERRITORY · TACTICS</p>
+        <h1>Claim every<br><span>pixel.</span></h1>
+        <p class="lede">Outthink your opponent. Surround their pieces. Control the grid.</p>
+      </div>
+      <section class="panel setup-panel" aria-label="Game settings">
+        <div class="panel-heading"><div><p class="eyebrow">CONFIGURE MATCH</p><h2>New conquest</h2></div><span class="status-pill">READY</span></div>
+        <div class="settings-grid">
+          <label class="field"><span>GAME MODE</span><select id="gameMode"><option value="series">Series</option><option value="infinite">Infinite</option></select></label>
+          <label class="field"><span>PLAYERS</span><select id="players"><option value="1">1 PLAYER</option><option value="2">2 PLAYERS</option></select></label>
+          <label class="field" id="matchLengthField"><span>MATCH LENGTH</span><select id="matchLength"><option value="1">1 game</option><option value="3">3 games · first to 2</option><option value="5">5 games · first to 3</option><option value="11">11 games · first to 6</option><option value="13">13 games · first to 7</option><option value="15">15 games · first to 8</option><option value="17">17 games · first to 9</option><option value="19">19 games · first to 10</option><option value="21">21 games · first to 11</option><option value="25">25 games · first to 13</option><option value="31">31 games · first to 16</option><option value="33">33 games · first to 17</option><option value="35">35 games · first to 18</option><option value="37">37 games · first to 19</option><option value="49">49 games · first to 25</option><option value="73">73 games · first to 37</option><option value="145">145 games · first to 73</option></select></label>
+          <label class="field" id="aiLevelField"><span>AI LEVEL</span><select id="aiLevel"><option>Very Easy</option><option selected>Easy</option><option>Moderate</option><option>Hard</option><option>Very Hard</option><option>Extreme</option></select></label>
+          <label class="field"><span>GRID SIZE</span><select id="gridSize"><option>5</option><option>6</option><option selected>7</option><option>9</option><option>11</option><option>16</option></select></label>
+          <label class="field"><span>PIECE SET</span><select id="pieceSet"><option value="sqtri" selected>SQ / TRI</option><option value="sqx">SQ / X</option></select></label>
+          <label class="field"><span>COLOUR MODE</span><select id="colourMode"><option value="chroma" selected>Chroma</option><option value="gray">Gray</option></select></label>
+          <label class="field"><span>GRID VISIBILITY</span><select id="gridVisibility"><option value="bright">Bright</option><option value="dim">Dim</option></select></label>
+          <label class="field"><span>TURN TIMER</span><select id="turnTimer"><option value="0">OFF</option><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="90">1 minute 30 seconds</option><option value="120">2 minutes</option></select></label>
+          <label class="field"><span>GAME TIMER</span><select id="gameTimer"><option value="0">OFF</option><option value="60">1 minute</option><option value="180">3 minutes</option><option value="300">5 minutes</option><option value="600">10 minutes</option><option value="900">15 minutes</option></select></label>
+          <label class="field"><span>NEW-TURN ANIMATION</span><select id="highlightDuration"><option value="0">OFF</option><option value="2">2 seconds</option><option value="3">3 seconds</option><option value="5" selected>5 seconds</option><option value="10">10 seconds</option><option value="-1">TIL OPPONENT TURN</option></select></label>
+          <label class="field"><span>UNDO WINDOW</span><select id="undoWindow"><option value="0" selected>OFF</option><option value="0.5">0.5 seconds</option><option value="1">1 second</option><option value="2">2 seconds</option><option value="3">3 seconds</option><option value="5">5 seconds</option></select></label>
+        </div>
+        <div class="toggle-row"><label class="toggle"><input id="soundEffects" type="checkbox" checked><span class="switch"></span><span>Sound effects</span></label><label class="toggle"><input id="music" type="checkbox"><span class="switch"></span><span>Background music</span></label></div>
+        <button id="startButton" class="primary-button" type="button">START CONQUEST <span aria-hidden="true">↗</span></button>
+      </section>
+      <p class="footnote">Your preferences are saved on this device.</p>
+    </section>
+
+    <section id="gameView" class="view hidden">
+      <div class="game-heading"><div><p class="eyebrow" id="modeEyebrow">SERIES · GAME 1</p><h1 id="gameTitle">The board is yours.</h1></div><button id="backButton" class="quiet-button" type="button">BACK TO HUB</button></div>
+      <div class="scoreboard">
+        <div class="score-card player-one"><span class="piece-mini square"></span><div><small>PLAYER 1</small><strong id="scoreOne">0</strong></div></div>
+        <div class="score-middle"><span id="turnTimerDisplay" class="timer hidden">TURN 00:00</span><span id="gameTimerDisplay" class="timer hidden">GAME 00:00</span><span id="turnLabel">YOUR TURN</span><small id="levelLabel">SERIES</small></div>
+        <div class="score-card player-two"><span class="piece-mini triangle"></span><div><small id="opponentName">AI</small><strong id="scoreTwo">0</strong></div></div>
+      </div>
+      <div class="board-wrap"><div id="board" class="board" role="grid" aria-label="Pixel Conquest game board"></div></div>
+      <div class="game-actions"><button id="undoButton" class="secondary-button" type="button" disabled>↶ UNDO <span id="undoCountdown"></span></button><button id="restartButton" class="secondary-button" type="button">RESTART LEVEL</button><button id="rulesGame" class="secondary-button" type="button">RULES</button></div>
+      <div id="message" class="message" role="status" aria-live="polite">Place a piece to begin.</div>
+      <div class="match-strip"><span id="matchScore">MATCH 0 — 0</span><span id="temporaryResult">LEVEL 1</span></div>
+    </section>
+
+    <section id="resultView" class="view hidden">
+      <div class="result-card panel"><p class="eyebrow">CONQUEST REPORT</p><h1 id="resultTitle">Level complete</h1><p id="resultDescription" class="lede"></p><div class="result-score"><div><small>PLAYER 1</small><strong id="resultOne">0</strong></div><span>:</span><div><small id="resultOpponent">AI</small><strong id="resultTwo">0</strong></div></div><p id="seriesResult" class="result-note"></p><button id="nextButton" class="primary-button" type="button">CONTINUE <span>↗</span></button><button id="resultHub" class="quiet-button wide" type="button">BACK TO HUB</button></div>
+    </section>
+
+    <footer class="footer"><span>PIXEL CONQUEST</span><span>TACTICS WIN TERRITORY</span></footer>
+  </main>
+
+  <dialog id="rulesDialog" class="rules-dialog"><div class="dialog-head"><div><p class="eyebrow">HOW TO PLAY</p><h2>Rules of conquest</h2></div><button id="closeRules" class="close-button" aria-label="Close rules">×</button></div><div class="rules-content"><ol><li><b>Take turns.</b> Players alternate placing one piece in an empty cell. Pieces cannot be moved after placement.</li><li><b>Capture.</b> A piece is captured when every in-board neighbour directly above, below, left and right is occupied by the opponent. Board edges count as walls. Captured pieces are removed and their cells are marked.</li><li><b>Chain reactions.</b> Captures caused by a move are resolved together, including additional captures that follow.</li><li><b>Suicide placement.</b> A placement that is immediately surrounded by opponent pieces is not kept. The opponent receives one point; the current player loses no points.</li><li><b>Repeated placement.</b> Placing on the same cell on three consecutive turns by you triggers a warning. A fourth consecutive placement on that cell ends the level immediately, with no extra points awarded.</li><li><b>Scoring.</b> Each captured piece earns one point. If the board fills, the higher score wins.</li><li><b>Timers.</b> If your turn expires, the opponent receives one point. When the game timer expires, the higher score wins.</li><li><b>Draws.</b> Equal scores mean a draw. The same level/game is replayed; a draw never counts as a victory.</li><li><b>Series.</b> Win the required number of games to win the match. <b>Infinite</b> mode advances through increasingly intelligent AI levels after each decisive win.</li></ol><p class="rule-warning">Ignoring this rule ends the game.</p></div><button id="rulesOk" class="primary-button" type="button">UNDERSTOOD</button></dialog>
+  <script src="app.js" defer></script>
+</body>
+</html>
